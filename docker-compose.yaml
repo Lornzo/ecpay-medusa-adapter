@@ -1,0 +1,12 @@
+# docker-compose.yml
+version: "3.9"
+
+services:
+  ecpay-medusa-service:
+    image: a6288678/ecpay-medusa-adapter:latest   # 你的 Docker Hub image
+    restart: always
+    ports:
+      - "9327:8080"
+    environment:
+      RUN_PORT: "8080"
+      MEDUSA_DST: "http://host.docker.internal:9000/hooks/payment/ecpay_credit_card_ecpay_credit_card"
